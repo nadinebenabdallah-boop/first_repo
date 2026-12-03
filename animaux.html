@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorez les profils fictifs des animaux de PetConnect.">
+  <title>Les animaux — PetConnect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="animals.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="catalog">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img class="brand-logo" src="images/petconnet.png" alt="PetConnect"></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a class="active" href="animaux.html">Les animaux</a>
+      <a href="adoption.html">Adoption</a><a href="favoris.html">Favoris <span class="favorite-count">0</span></a>
+      <a href="favoris.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-banner">
+      <p class="eyebrow">LEUR PROCHAINE PAGE S'ÉCRIT AVEC VOUS</p>
+      <h1>Rencontrez nos animaux</h1>
+      <p>Chaque compagnon a son caractère. Prenez le temps de trouver celui qui vous correspond.</p>
+    </section>
+    <section class="section catalog-section">
+      <form class="filters" id="animal-filters" aria-label="Filtres des animaux">
+        <label class="search-field">Rechercher par nom
+          <input id="search-name" type="search" placeholder="Ex. Luna" autocomplete="off">
+        </label>
+        <label>Espèce
+          <select id="filter-species"><option value="">Toutes</option><option value="Chien">Chien</option><option value="Chat">Chat</option><option value="Oiseau">Oiseau</option></select>
+        </label>
+        <label>Âge
+          <select id="filter-age"><option value="">Tous les âges</option><option value="young">Moins de 2 ans</option><option value="adult">2 à 7 ans</option><option value="senior">Plus de 7 ans</option></select>
+        </label>
+        <label>Taille
+          <select id="filter-size"><option value="">Toutes</option><option value="Petit">Petite</option><option value="Moyen">Moyenne</option><option value="Grand">Grande</option></select>
+        </label>
+        <label>Disponibilité
+          <select id="filter-status"><option value="">Tous les statuts</option><option value="Disponible">Disponible</option><option value="Adopté">Adopté</option></select>
+        </label>
+        <label>Trier par
+          <select id="sort-age"><option value="asc">Âge : du plus jeune</option><option value="desc">Âge : du plus âgé</option></select>
+        </label>
+        <button class="button button-light filter-reset" id="reset-filters" type="reset">Effacer les filtres</button>
+      </form>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div id="animal-list" class="animal-grid"></div>
+      <p id="empty-results" class="empty-state" hidden>Aucun animal ne correspond à ces critères. Essayez d'autres filtres.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html" aria-label="PetConnect, accueil"><img class="brand-logo" src="images/petconnet.png" alt="PetConnect"></a><p>Profils fictifs créés pour un projet étudiant.</p></footer>
+</body>
+</html>

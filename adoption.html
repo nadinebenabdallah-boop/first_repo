@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulaire de demande d'adoption simulée PetConnect.">
+  <title>Demande d'adoption — PetConnect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="animals.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="adoption">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img class="brand-logo" src="images/petconnet.png" alt="PetConnect"></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="animaux.html">Les animaux</a>
+      <a class="active" href="adoption.html">Adoption</a><a href="favoris.html">Favoris <span class="favorite-count">0</span></a>
+      <a href="favoris.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-banner">
+      <p class="eyebrow">UNE DÉMARCHE RÉFLÉCHIE</p><h1>Parlons de votre projet</h1>
+      <p>Quelques informations pour mieux comprendre le foyer que vous pouvez offrir.</p>
+    </section>
+    <section class="section form-layout">
+      <form id="adoption-form" class="form-card">
+        <h2>Votre demande</h2>
+        <p class="form-intro">Les champs marqués d'un * sont obligatoires. Les informations restent dans ce navigateur.</p>
+        <div class="form-grid">
+          <label>Nom *<input name="lastName" required maxlength="60" autocomplete="family-name"></label>
+          <label>Prénom *<input name="firstName" required maxlength="60" autocomplete="given-name"></label>
+          <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          <label>Téléphone *<input name="phone" type="tel" required minlength="8" maxlength="20" autocomplete="tel" placeholder="Ex. 20 123 456"></label>
+          <label>Animal souhaité *
+            <select name="animalId" id="adoption-animal" required><option value="">Choisir un animal</option></select>
+          </label>
+          <label>Votre logement *
+            <select name="home" required><option value="">Choisir</option><option>Appartement</option><option>Maison avec jardin</option><option>Maison sans jardin</option></select>
+          </label>
+          <label class="full-width">Avez-vous déjà eu un animal ? *
+            <select name="experience" required><option value="">Choisir</option><option>Oui</option><option>Non, ce sera une première expérience</option></select>
+          </label>
+          <label class="full-width">Pourquoi souhaitez-vous adopter ? * (minimum 20 caractères)
+            <textarea name="motivation" rows="4" required minlength="20" maxlength="600" placeholder="Parlez-nous de votre motivation…"></textarea>
+          </label>
+          <label class="checkbox-label full-width"><input name="commitment" type="checkbox" required> Je comprends qu'adopter est un engagement durable et je suis prêt(e) à répondre aux besoins de l'animal. *</label>
+        </div>
+        <button class="button button-primary" type="submit">Vérifier ma demande</button>
+        <p id="adoption-message" class="form-message" role="status" aria-live="polite"></p>
+        <div id="adoption-review" class="review-box" hidden></div>
+      </form>
+      <aside class="info-card">
+        <span class="info-icon">💛</span><h2>Avant de vous lancer</h2>
+        <ul><li>Un animal a besoin de temps, de soins et d'attention chaque jour.</li><li>Prévoyez les frais de nourriture et de suivi vétérinaire.</li><li>Choisissez un compagnon adapté à votre rythme de vie.</li></ul>
+        <p class="demo-note">Cette demande est une simulation locale. Elle n'est envoyée à personne.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html" aria-label="PetConnect, accueil"><img class="brand-logo" src="images/petconnet.png" alt="PetConnect"></a><p>Projet étudiant — aucune donnée n'est transmise.</p></footer>
+</body>
+</html>
